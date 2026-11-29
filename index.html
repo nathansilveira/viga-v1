@@ -127,7 +127,9 @@ for(const k of ['N1','N2','N3','N4','N5','pilar','concreto']){
  mat.name=k;const m=new THREE.Mesh(mergeGeometries(G[k].map(g=>g.index?g.toNonIndexed():g)),mat);m.name=k;scene.add(m)}
 const glb=await new GLTFExporter().parseAsync(scene,{binary:true});
 const url=URL.createObjectURL(new Blob([glb],{type:'model/gltf-binary'}));
-const mv=document.getElementById('mv');mv.src=url;
+const mv=document.getElementById('mv');
+if(innerWidth<700){mv.cameraOrbit='-25deg 75deg auto';mv.fieldOfView='auto';}
+mv.src=url;
 mv.addEventListener('load',()=>{document.getElementById('hint').textContent='Arraste para girar · pinça para zoom'},{once:true});
 </script>
 </body>
